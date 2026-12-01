@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5JZP9SFN');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXYPK8BM7H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KXYPK8BM7H');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diwali Card Maker - Diwali with Mandeep Singh</title>
+<meta name="description" content="Design a personal Diwali greeting card in seconds. Pick a design, add names and a message, then download it or send it on WhatsApp.">
+<meta name="theme-color" content="#1C1110">
+<link rel="canonical" href="https://diwali.itsmandeep.in/card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diwali with Mandeep Singh">
+<meta property="og:title" content="Make your own Diwali card in seconds">
+<meta property="og:description" content="Design a personal Diwali greeting card in seconds. Pick a design, add names and a message, then download it or send it on WhatsApp.">
+<meta property="og:url" content="https://diwali.itsmandeep.in/card/">
+<meta property="og:image" content="https://diwali.itsmandeep.in/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Make your own Diwali card in seconds">
+<meta name="twitter:description" content="Design a personal Diwali greeting card in seconds. Pick a design, add names and a message, then download it or send it on WhatsApp.">
+<meta name="twitter:image" content="https://diwali.itsmandeep.in/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<style>
+.cm{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:start}
+.cm-form{padding:clamp(22px,4vw,34px)}
+.cm-form h3{font-size:24px}
+.tpls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.tpl{aspect-ratio:4/5;border-radius:14px;border:2px solid transparent;overflow:hidden;position:relative;transition:transform .2s,border-color .2s}
+.tpl canvas{width:100%;height:100%;display:block}
+.tpl[aria-pressed=true]{border-color:var(--gold);transform:translateY(-3px)}
+.tpl span{position:absolute;left:0;right:0;bottom:0;padding:6px;font-size:11px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cm-prev{position:sticky;top:90px}
+.cm-prev .frame{border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px var(--line);transform-origin:center;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.cm-prev .frame.bump{transform:scale(.97) rotate(-.6deg)}
+#cv{width:100%;height:auto;display:block;aspect-ratio:4/5}
+.cm-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cm-acts .btn{width:100%}
+.cm-acts .full{grid-column:1/-1}
+.tog{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:600;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--gold)}
+@media (max-width:900px){.cm{grid-template-columns:1fr}.cm-prev{position:static;order:-1;max-width:460px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JZP9SFN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="stars" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"><small id="toastK">Diwali update</small><span id="toastT"></span></div>
+<header class="bar">
+  <a class="brand" href=".././" aria-label="Diwali home"><span class="mono">M</span><span>Diwali with Mandeep</span></a>
+  <nav class="nav" aria-label="Main"><a href=".././">Celebrate</a><a href="../fun/">Fun Zone</a><a href="../lanterns/">Lanterns</a><a href="../quiz/">Quiz</a><a href="../card/" aria-current=page>Card Maker</a><a href="../story/">Diwali Story</a></nav>
+  <div class="bar-r"><button class="icon-btn" data-share-site aria-label="Share this website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="icon-btn" id="snd" aria-pressed="true" aria-label="Sound on or off">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+    </button><button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
+</header>
+<div class="menu" id="menu"><a class="m" href=".././"><small>01</small>Celebrate</a><a class="m" href="../fun/"><small>02</small>Fun Zone</a><a class="m" href="../lanterns/"><small>03</small>Lanterns</a><a class="m" href="../quiz/"><small>04</small>Quiz</a><a class="m" href="../card/" aria-current=page><small>05</small>Card Maker</a><a class="m" href="../story/"><small>06</small>Diwali Story</a><div class="msoc"><a href="https://www.instagram.com/itsmandeep.in" target="_blank" rel="noopener" aria-label="Instagram @itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.instagram.com/mandeep_aps/" target="_blank" rel="noopener" aria-label="Instagram @mandeep_aps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/mandeep-aps/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4Z"/></svg></a><a href="https://www.facebook.com/itz.mandeep.singh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a><a href="https://x.com/MANDEEP477" target="_blank" rel="noopener" aria-label="X @MANDEEP477"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg></a><a href="https://itsmandeep.in/" target="_blank" rel="noopener" aria-label="itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div></div>
+<script src="../assets/core.js"></script>
+<main>
+
+
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">Card maker</span>
+    <h1>Make a Diwali <em>card</em></h1>
+    <p class="lede">Pick a design, add a name and a message, and your card is ready to send. Takes about as long as eating one ladoo.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:24px">
+  <div class="wrap cm">
+    <form class="card cm-form field noshoot" id="cf" autocomplete="off" onsubmit="return false">
+      <h3>1. Pick a <em>design</em></h3>
+      <div class="tpls" id="tpls"></div>
+      <h3 style="margin-top:30px">2. Make it <em>personal</em></h3>
+      <div class="row2">
+        <div><label for="to">To</label><input id="to" maxlength="24" placeholder="e.g. Simran"></div>
+        <div><label for="from">From</label><input id="from" maxlength="24" placeholder="e.g. Mandeep"></div>
+      </div>
+      <label for="preset">Message</label>
+      <select id="preset"></select>
+      <label for="msg">Or write your own</label>
+      <textarea id="msg" rows="3" maxlength="160"></textarea>
+      <label class="tog"><input type="checkbox" id="sparkle" checked> Add extra sparkle</label>
+    </form>
+    <div class="cm-prev">
+      <div class="frame" id="frame"><canvas id="cv" width="1080" height="1350" aria-label="Card preview"></canvas></div>
+      <div class="cm-acts">
+        <button class="btn btn-gold" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</button>
+        <button class="btn btn-red" id="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>Share card</button>
+        <button class="btn btn-line full" id="rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{
+const D=window.DW,$=s=>document.querySelector(s);
+const PRE=['May the light of the diyas fill your home with happiness, health and success. Happy Diwali!','Wishing you a Diwali as bright as your smile and as sweet as kaju katli.','May this Diwali bring new beginnings, good news and lots of laughter to your family.','Sending you light, love and an unreasonable amount of mithai this Diwali.','May your home glow with joy and your heart with peace. Shubh Deepavali!','Here’s to more chai, more laughter and fewer forwards. Happy Diwali!','Thank you for being part of my year. Wishing you a bright and beautiful Diwali.'];
+PRE.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.length>60?p.slice(0,58)+'...':p;$('#preset').appendChild(o)});
+$('#msg').value=PRE[0];
+const TPL=[{id:'royale',n:'Red Royale'},{id:'night',n:'Golden Night'},{id:'rangoli',n:'Cream Rangoli'},{id:'toran',n:'Marigold'}];let tpl='royale';
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const W=1080,H=1350;
+function rr(k,x,y,w,h,r){k.beginPath();k.moveTo(x+r,y);k.arcTo(x+w,y,x+w,y+h,r);k.arcTo(x+w,y+h,x,y+h,r);k.arcTo(x,y+h,x,y,r);k.arcTo(x,y,x+w,y,r);k.closePath()}
+function diya(k,x,y,s){k.save();k.translate(x,y);k.scale(s,s);const g=k.createRadialGradient(0,-34,0,0,-34,40);g.addColorStop(0,'rgba(255,210,122,.9)');g.addColorStop(1,'rgba(255,159,28,0)');k.fillStyle=g;k.beginPath();k.arc(0,-34,40,0,7);k.fill();
+ k.fillStyle='#FFC24A';k.beginPath();k.moveTo(0,-62);k.bezierCurveTo(10,-48,12,-40,12,-34);k.arc(0,-34,12,0,Math.PI);k.bezierCurveTo(-12,-40,-10,-48,0,-62);k.fill();k.fillStyle='#FFF4C2';k.beginPath();k.ellipse(0,-32,4,8,0,0,7);k.fill();
+ k.fillStyle='#C0362E';k.beginPath();k.moveTo(-46,-14);k.quadraticCurveTo(0,40,46,-14);k.closePath();k.fill();k.fillStyle='#A62A23';rr(k,-46,-18,92,8,4);k.fill();k.fillStyle='#F4EEE6';[-22,0,22].forEach(dx=>{k.beginPath();k.arc(dx,0,3.2,0,7);k.fill()});k.restore()}
+function burst(k,x,y,r,cols,R,n=70){for(let i=0;i<n;i++){const a=R()*Math.PI*2,d=r*Math.sqrt(R());const ex=x+Math.cos(a)*d,ey=y+Math.sin(a)*d+d*.12;k.strokeStyle=cols[i%cols.length];k.globalAlpha=.35;k.lineWidth=2;k.beginPath();k.moveTo(x+Math.cos(a)*d*.6,y+Math.sin(a)*d*.6);k.lineTo(ex,ey);k.stroke();k.globalAlpha=1;k.fillStyle=cols[i%cols.length];k.beginPath();k.arc(ex,ey,3.2,0,7);k.fill()}}
+function mandala(k,cx,cy,r,col,a=1){k.save();k.translate(cx,cy);k.globalAlpha=a;k.strokeStyle=col;k.lineWidth=3;for(let ring=0;ring<3;ring++){const rad=r*(.55+ring*.22);k.beginPath();k.arc(0,0,rad,0,7);k.stroke();const n=16+ring*8;for(let i=0;i<n;i++){k.save();k.rotate(i/n*Math.PI*2);k.beginPath();k.ellipse(0,-rad,7+ring*2,16+ring*4,0,0,7);k.stroke();k.restore()}}k.restore()}
+function rangoli(k,cx,cy,r){const cols=['#C0362E','#FF9F1C','#FFC24A','#A62A23'];k.save();k.translate(cx,cy);for(let l=3;l>=0;l--){const n=8+l*4;for(let i=0;i<n;i++){k.save();k.rotate(i/n*Math.PI*2+l*.2);k.fillStyle=cols[l%4];k.beginPath();k.ellipse(0,-r*(.25+l*.18),r*(.05+l*.015),r*(.12+l*.03),0,0,7);k.fill();k.restore()}}k.fillStyle='#FFC24A';k.beginPath();k.arc(0,0,r*.12,0,7);k.fill();k.fillStyle='#C0362E';k.beginPath();k.arc(0,0,r*.06,0,7);k.fill();k.restore()}
+function toran(k){k.strokeStyle='#5A0E0A';k.lineWidth=3;k.beginPath();k.moveTo(0,40);k.quadraticCurveTo(W/2,110,W,40);k.stroke();for(let i=0;i<=18;i++){const t=i/18,x=t*W,y=40+Math.sin(t*Math.PI)*58;const len=i%2?90:130;for(let j=0;j<len;j+=22){k.fillStyle=j%44?'#FF9F1C':'#FFC24A';k.beginPath();k.arc(x,y+j,12,0,7);k.fill()}k.fillStyle='#3E8E41';k.beginPath();k.ellipse(x,y+len+8,8,16,0,0,7);k.fill()}}
+function wrap(k,t,x,y,mw,lh,maxL=5){const w=t.split(' ');let line='',lines=[];for(const word of w){const test=line+word+' ';if(k.measureText(test).width>mw&&line){lines.push(line.trim());line=word+' '}else line=test}lines.push(line.trim());lines=lines.slice(0,maxL);lines.forEach((l,i)=>k.fillText(l,x,y+i*lh));return lines.length}
+function draw(c,id,full=true){const k=c.getContext('2d');const s=c.width/W;k.setTransform(s,0,0,s,0,0);const R=rng(id.length*97+7);
+ const to=$('#to').value.trim(),from=$('#from').value.trim(),msg=$('#msg').value.trim()||PRE[0],sp=$('#sparkle').checked;
+ let ink='#F4EEE6',acc='#FFC24A',sub='#FF8A7A';
+ if(id==='royale'){const g=k.createLinearGradient(0,0,0,H);g.addColorStop(0,'#C0362E');g.addColorStop(1,'#5A0E0A');k.fillStyle=g;k.fillRect(0,0,W,H);mandala(k,W/2,420,380,'#FFC24A',.35);k.strokeStyle='rgba(255,194,74,.6)';k.lineWidth=3;rr(k,36,36,W-72,H-72,30);k.stroke();
+  [W*.2,W*.5,W*.8].forEach(x=>diya(k,x,H-110,1.4))}
+ else if(id==='night'){const g=k.createLinearGradient(0,0,0,H);g.addColorStop(0,'#120a09');g.addColorStop(1,'#2a0c09');k.fillStyle=g;k.fillRect(0,0,W,H);for(let i=0;i<120;i++){k.fillStyle=`rgba(255,255,255,${R()*.6})`;k.fillRect(R()*W,R()*H*.7,2,2)}
+  burst(k,230,210,160,['#FFC24A','#FFF4C2'],R,110);burst(k,860,180,130,['#C0362E','#FF8A7A'],R,80);burst(k,960,470,60,['#FF9F1C','#FFC24A'],R,40);const gg=k.createRadialGradient(W/2,H,0,W/2,H,600);gg.addColorStop(0,'rgba(192,54,46,.55)');gg.addColorStop(1,'rgba(192,54,46,0)');k.fillStyle=gg;k.fillRect(0,0,W,H);
+  for(let i=0;i<7;i++)diya(k,90+i*150,H-90,.9)}
+ else if(id==='rangoli'){k.fillStyle='#F4EEE6';k.fillRect(0,0,W,H);rangoli(k,W/2,300,250);k.strokeStyle='#C0362E';k.lineWidth=4;rr(k,36,36,W-72,H-72,30);k.stroke();k.setLineDash([6,12]);rr(k,56,56,W-112,H-112,22);k.stroke();k.setLineDash([]);ink='#1C1110';acc='#C0362E';sub='#A62A23'}
+ else{k.fillStyle='#5A0E0A';k.fillRect(0,0,W,H);const gg=k.createRadialGradient(W/2,H*.55,0,W/2,H*.55,700);gg.addColorStop(0,'rgba(255,159,28,.35)');gg.addColorStop(1,'rgba(255,159,28,0)');k.fillStyle=gg;k.fillRect(0,0,W,H);toran(k);diya(k,W/2,H-110,1.6)}
+ if(sp){for(let i=0;i<60;i++){const x=R()*W,y=R()*H,r=R()*2.5+1;k.fillStyle=id==='rangoli'?'rgba(192,54,46,.5)':'rgba(255,244,194,.85)';k.beginPath();k.arc(x,y,r,0,7);k.fill();if(R()<.25){k.strokeStyle=k.fillStyle;k.lineWidth=1.5;k.beginPath();k.moveTo(x-8,y);k.lineTo(x+8,y);k.moveTo(x,y-8);k.lineTo(x,y+8);k.stroke()}}}
+ k.textAlign='center';const top=id==='rangoli'?650:id==='toran'?380:560;
+ k.fillStyle=ink;k.font='700 110px "Hanken Grotesk", sans-serif';k.fillText('Happy',W/2,top);
+ k.fillStyle=acc;k.font='italic 190px "Instrument Serif", Georgia, serif';k.fillText('Diwali',W/2,top+170);
+ let y=top+270;if(to){k.fillStyle=sub;k.font='700 58px "Dancing Script", cursive';k.fillText('Dear '+to+',',W/2,y);y+=74}
+ k.fillStyle=ink;k.globalAlpha=.9;k.font='500 38px "Hanken Grotesk", sans-serif';const n=wrap(k,msg,W/2,y,id==='toran'?820:860,52,4);k.globalAlpha=1;y+=(n-1)*52+90;
+ if(from){k.fillStyle=sub;k.font='700 56px "Dancing Script", cursive';k.fillText('With love, '+from,W/2,Math.min(y,H-200))}
+ k.fillStyle=id==='rangoli'?'rgba(28,17,16,.45)':'rgba(244,238,230,.5)';k.font='600 22px "Hanken Grotesk", sans-serif';k.fillText('diwali.itsmandeep.in',W/2,H-(id==='royale'||id==='toran'||id==='night'?40:70))}
+const cv=$('#cv');
+function render(bump){draw(cv,tpl);if(bump){const f=$('#frame');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');setTimeout(()=>f.classList.remove('bump'),300)}}
+TPL.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='tpl';b.setAttribute('aria-pressed',t.id===tpl);b.innerHTML=`<canvas width="216" height="270"></canvas><span>${t.n}</span>`;b.onclick=()=>{tpl=t.id;[...$('#tpls').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render(true);D.S.blip(660)};$('#tpls').appendChild(b)});
+function thumbs(){[...$('#tpls').children].forEach((b,i)=>draw(b.querySelector('canvas'),TPL[i].id))}
+['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',()=>{render();thumbs()}));
+$('#preset').onchange=e=>{$('#msg').value=PRE[e.target.value];render(true);thumbs()};
+$('#sparkle').onchange=()=>{render(true);thumbs()};
+$('#rand').onclick=e=>{const t=D.pick(TPL.filter(x=>x.id!==tpl));tpl=t.id;[...$('#tpls').children].forEach((x,i)=>x.setAttribute('aria-pressed',TPL[i].id===tpl));const p=Math.floor(Math.random()*PRE.length);$('#preset').value=p;$('#msg').value=PRE[p];render(true);thumbs();D.confettiAt(e.currentTarget,16);D.S.good()};
+const fname=()=>'diwali-card'+($('#to').value.trim()?'-'+$('#to').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'):'')+'.png';
+$('#dl').onclick=()=>{D.downloadCanvas(cv,fname());D.toast('Card saved. Now go make someone smile!','Downloaded');D.show(3)};
+$('#sh').onclick=()=>{const to=$('#to').value.trim();D.shareCanvas(cv,fname(),to?`Happy Diwali, ${to}! I made this card for you. Make your own here:`:'Happy Diwali! I made this card for you. Make your own here:',D.pageURL('/card/'))};
+const go=()=>{render();thumbs()};go();
+if(document.fonts){Promise.all(['700 110px "Hanken Grotesk"','italic 190px "Instrument Serif"','700 56px "Dancing Script"','500 38px "Hanken Grotesk"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(go);document.fonts.ready.then(go)}
+})();
+</script>
+
+</main>
+<footer class="sf">
+  <div class="wrap">
+    <div class="sf-grid">
+      <div class="sf-brand"><div class="sig">Mandeep Singh</div><p>Wishing you and your family a Diwali full of light, laughter and good food. No real crackers were burnt making this website. 0% smoke, 100% fun.</p></div>
+      <div><h4>Explore</h4><ul><li><a href=".././">Celebrate</a></li><li><a href="../fun/">Fun Zone</a></li><li><a href="../lanterns/">Lanterns</a></li><li><a href="../quiz/">Quiz</a></li><li><a href="../card/">Card Maker</a></li><li><a href="../story/">Diwali Story</a></li></ul></div>
+      <div><h4>Follow me</h4><div class="sf-soc"><a href="https://www.instagram.com/itsmandeep.in" target="_blank" rel="noopener" aria-label="Instagram @itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.instagram.com/mandeep_aps/" target="_blank" rel="noopener" aria-label="Instagram @mandeep_aps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/mandeep-aps/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4Z"/></svg></a><a href="https://www.facebook.com/itz.mandeep.singh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a><a href="https://x.com/MANDEEP477" target="_blank" rel="noopener" aria-label="X @MANDEEP477"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg></a><a href="https://itsmandeep.in/" target="_blank" rel="noopener" aria-label="itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div>
+        <div class="sf-share"><h4 style="margin-top:22px">Share the fun</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-sm btn-gold" data-wa-site target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a><button class="btn btn-sm btn-line" data-share-site><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div></div>
+      </div>
+    </div>
+    <div class="sf-bottom"><span>Made with gratitude by <a href="https://itsmandeep.in/">Mandeep Singh</a></span><span><a href="https://itsmandeep.in/privacy-policy/">Privacy</a> &nbsp;·&nbsp; <a href="https://itsmandeep.in/cookie-policy/">Cookies</a></span></div>
+  </div>
+</footer>
+<script src="../assets/chrome.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d699c56e56994e78a7a552dbaf61fa12","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

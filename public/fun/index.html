@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5JZP9SFN');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXYPK8BM7H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KXYPK8BM7H');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fun Zone - Diwali games with Mandeep Singh</title>
+<meta name="description" content="Play Diwali games: catch falling mithai, match the diyas, survive the relatives and generate the perfect Diwali excuse.">
+<meta name="theme-color" content="#1C1110">
+<link rel="canonical" href="https://diwali.itsmandeep.in/fun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Diwali with Mandeep Singh">
+<meta property="og:title" content="Diwali Fun Zone: catch the mithai, survive the relatives">
+<meta property="og:description" content="Play Diwali games: catch falling mithai, match the diyas, survive the relatives and generate the perfect Diwali excuse.">
+<meta property="og:url" content="https://diwali.itsmandeep.in/fun/">
+<meta property="og:image" content="https://diwali.itsmandeep.in/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diwali Fun Zone: catch the mithai, survive the relatives">
+<meta name="twitter:description" content="Play Diwali games: catch falling mithai, match the diyas, survive the relatives and generate the perfect Diwali excuse.">
+<meta name="twitter:image" content="https://diwali.itsmandeep.in/og.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<style>
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.tab{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:15px;transition:background .2s,border-color .2s,transform .2s}
+.tab:hover{background:var(--glass);transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tab svg{width:20px;height:20px}
+.panel{animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.ghead h2{font-size:clamp(30px,4.4vw,48px)}
+.ghead p{max-width:440px;color:rgba(244,238,230,.7);line-height:1.5;margin-top:10px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{padding:10px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,238,230,.7)}
+.stat b{color:var(--gold);font-size:16px;margin-left:4px;font-variant-numeric:tabular-nums}
+
+/* catcher */
+.stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 100%,rgba(192,54,46,.35),transparent 60%),linear-gradient(#170c0b,#241009);touch-action:none;user-select:none;-webkit-user-select:none}
+#game{display:block;width:100%;height:min(560px,64svh)}
+.over{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(18,10,9,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.over h3{font-size:clamp(30px,5vw,52px)}
+.over p{max-width:420px;margin:12px auto 0;color:rgba(244,238,230,.78);line-height:1.5}
+.over .rank{font-family:var(--sig);font-size:clamp(30px,4vw,44px);color:var(--gold);margin-top:10px}
+.over .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:13px;color:rgba(244,238,230,.75)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.pop-txt{position:absolute;pointer-events:none;font-weight:800;font-size:18px;transform:translate(-50%,-50%);animation:ptxt 1s ease-out forwards;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@keyframes ptxt{to{opacity:0;transform:translate(-50%,-160%)}}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto}
+.mc{aspect-ratio:1;perspective:800px;cursor:pointer}
+.mc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.mc.f .mc-in,.mc.ok .mc-in{transform:rotateY(180deg)}
+.mc .fc{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.mc .fr{background:linear-gradient(135deg,var(--red),var(--ox));border:1px solid rgba(255,194,74,.3)}
+.mc .fr span{font-family:var(--serif);font-style:italic;font-size:clamp(26px,5vw,40px);color:rgba(255,194,74,.8)}
+.mc .bk{background:var(--cream);transform:rotateY(180deg)}
+.mc .bk svg{width:62%;height:62%}
+.mc.ok .bk{box-shadow:0 0 0 3px var(--gold),0 0 30px rgba(255,194,74,.5)}
+.mc.no .mc-in{animation:nope .4s}
+@keyframes nope{25%{transform:rotateY(180deg) translateX(-6px)}75%{transform:rotateY(180deg) translateX(6px)}}
+
+/* relatives */
+.chat{max-width:680px;margin:0 auto;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:440px}
+.meter{height:12px;border-radius:999px;background:rgba(0,0,0,.3);overflow:hidden;margin-bottom:10px}
+.meter i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mlabel{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,238,230,.6);margin-bottom:6px}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:88%;animation:pin .4s cubic-bezier(.2,.8,.2,1)}
+.msg .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.msg .bub{padding:12px 16px;border-radius:18px 18px 18px 6px;background:rgba(244,238,230,.1);line-height:1.45}
+.msg .bub small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:3px}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .bub{background:var(--gold);color:var(--ink);border-radius:18px 18px 6px 18px}
+.msg.sys .bub{background:transparent;border:1px dashed rgba(255,194,74,.4);color:var(--gold);font-style:italic}
+.typing .bub{display:flex;gap:4px;padding:16px}
+.typing .bub i{width:7px;height:7px;border-radius:50%;background:rgba(244,238,230,.6);animation:dot 1s infinite}
+.typing .bub i:nth-child(2){animation-delay:.15s}.typing .bub i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.replies{display:grid;gap:8px;margin-top:6px}
+.replies button{text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-weight:600;transition:background .2s,border-color .2s,transform .2s}
+.replies button:hover{border-color:var(--gold);background:rgba(255,194,74,.08);transform:translateX(4px)}
+
+/* excuses */
+.exc{max-width:820px;margin:0 auto;padding:clamp(24px,5vw,48px);text-align:center}
+.exc .q{font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.4vw,48px);line-height:1.2;min-height:3.6em;display:grid;place-items:center;color:var(--cream)}
+.exc .q .cur{display:inline-block;width:3px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-.12em;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.exc .sign{font-family:var(--sig);color:var(--coral);font-size:28px;margin-top:8px}
+.exc .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.exc .chips{justify-content:center;margin-bottom:26px}
+@media (max-width:560px){.tab{padding:10px 14px;font-size:14px}.tab svg{display:none}.mem{gap:8px}.chat{padding:14px}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JZP9SFN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="stars" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"><small id="toastK">Diwali update</small><span id="toastT"></span></div>
+<header class="bar">
+  <a class="brand" href=".././" aria-label="Diwali home"><span class="mono">M</span><span>Diwali with Mandeep</span></a>
+  <nav class="nav" aria-label="Main"><a href=".././">Celebrate</a><a href="../fun/" aria-current=page>Fun Zone</a><a href="../lanterns/">Lanterns</a><a href="../quiz/">Quiz</a><a href="../card/">Card Maker</a><a href="../story/">Diwali Story</a></nav>
+  <div class="bar-r"><button class="icon-btn" data-share-site aria-label="Share this website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="icon-btn" id="snd" aria-pressed="true" aria-label="Sound on or off">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+    </button><button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
+</header>
+<div class="menu" id="menu"><a class="m" href=".././"><small>01</small>Celebrate</a><a class="m" href="../fun/" aria-current=page><small>02</small>Fun Zone</a><a class="m" href="../lanterns/"><small>03</small>Lanterns</a><a class="m" href="../quiz/"><small>04</small>Quiz</a><a class="m" href="../card/"><small>05</small>Card Maker</a><a class="m" href="../story/"><small>06</small>Diwali Story</a><div class="msoc"><a href="https://www.instagram.com/itsmandeep.in" target="_blank" rel="noopener" aria-label="Instagram @itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.instagram.com/mandeep_aps/" target="_blank" rel="noopener" aria-label="Instagram @mandeep_aps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/mandeep-aps/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4Z"/></svg></a><a href="https://www.facebook.com/itz.mandeep.singh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a><a href="https://x.com/MANDEEP477" target="_blank" rel="noopener" aria-label="X @MANDEEP477"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg></a><a href="https://itsmandeep.in/" target="_blank" rel="noopener" aria-label="itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div></div>
+<script src="../assets/core.js"></script>
+<main>
+
+
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">Fun Zone</span>
+    <h1>Let the <em>games</em> begin</h1>
+    <p class="lede">Four Diwali games, zero calories and absolutely no relatives asking about your salary. Well, maybe one.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="catch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 14h18c0 4-4 6-9 6s-9-2-9-6Z"/><circle cx="12" cy="7" r="3"/></svg>Mithai Catcher</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Diya Match</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4Z"/></svg>Survive the Relatives</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="exc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg>Excuse Generator</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+
+    <!-- CATCHER -->
+    <div class="panel" id="p-catch">
+      <div class="ghead">
+        <div><h2>Mithai <em>Catcher</em></h2><p>Move the thali to catch falling sweets. Dodge the bombs, avoid the salad and beware of the soan papdi.</p></div>
+        <div class="stats"><span class="stat">Score<b id="cScore">0</b></span><span class="stat">Lives<b id="cLives">3</b></span><span class="stat">Best<b id="cBest">0</b></span></div>
+      </div>
+      <div class="stage noshoot" id="stage">
+        <canvas id="game"></canvas>
+        <div class="over" id="cOver">
+          <div>
+            <h3 id="cTitle">Ready, set, <em>mithai!</em></h3>
+            <div class="rank" id="cRank" hidden></div>
+            <p id="cText">Drag, slide or use the arrow keys to move the thali. You have 3 lives. The sweets get faster, just like aunties at a buffet.</p>
+            <div class="acts"><button class="btn btn-gold" id="cStart">Start game</button><a class="btn btn-line" id="cShare" target="_blank" rel="noopener" hidden>Share my score</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:#FFB23F"></i>Sweets +10</span><span><i style="background:#FFD54A;box-shadow:0 0 8px #FFD54A"></i>Golden ladoo +50</span><span><i style="background:#1C1110;border:2px solid #C0362E"></i>Bomb -1 life</span><span><i style="background:#5DBB63"></i>Salad -15</span><span><i style="background:#F0D58A"></i>Soan papdi 0</span></div>
+    </div>
+
+    <!-- MATCH -->
+    <div class="panel" id="p-match" hidden>
+      <div class="ghead">
+        <div><h2>Diya <em>Match</em></h2><p>Flip two cards at a time and find all 8 pairs. Fewer moves means more bragging rights.</p></div>
+        <div class="stats"><span class="stat">Moves<b id="mMoves">0</b></span><span class="stat">Time<b id="mTime">0s</b></span><span class="stat">Best<b id="mBest">-</b></span></div>
+      </div>
+      <div class="mem noshoot" id="mem"></div>
+      <div style="text-align:center;margin-top:24px"><button class="btn btn-line" id="mReset">Shuffle and restart</button></div>
+    </div>
+
+    <!-- RELATIVES -->
+    <div class="panel" id="p-rel" hidden>
+      <div class="ghead">
+        <div><h2>Survive the <em>Relatives</em></h2><p>Six relatives, six questions you have heard every Diwali since you were ten. Choose your replies wisely.</p></div>
+      </div>
+      <div class="card chat noshoot" id="chat">
+        <div><div class="mlabel"><span>Survival meter</span><span id="rPct">50%</span></div><div class="meter"><i id="rBar"></i></div></div>
+        <div id="thread" style="display:flex;flex-direction:column;gap:12px"></div>
+        <div class="replies" id="replies"></div>
+      </div>
+    </div>
+
+    <!-- EXCUSES -->
+    <div class="panel" id="p-exc" hidden>
+      <div class="ghead">
+        <div><h2>Excuse <em>Generator</em></h2><p>Every Diwali needs a good excuse. Pick a situation and let the generator save you.</p></div>
+      </div>
+      <div class="card exc noshoot">
+        <div class="chips" id="excCats"></div>
+        <div class="q" id="excQ"></div>
+        <div class="sign">- sent with love and zero guilt</div>
+        <div class="acts"><button class="btn btn-gold" id="excGo">Give me another</button><button class="btn btn-line" id="excCopy">Copy</button><a class="btn btn-line" id="excWa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(()=>{
+const D=window.DW,$=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tab')];let active='catch';
+function showTab(t){active=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['catch','match','rel','exc'].forEach(k=>$('#p-'+k).hidden=k!==t);if(t!=='catch')pauseCatch();if(t==='match'&&!memBuilt)buildMem();if(t==='rel'&&!relStarted)startRel();if(t==='exc'&&!$('#excQ').textContent)genExc();D.S.blip(700);if(t==='catch')sizeGame();history.replaceState(null,'','#'+t)}
+tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+
+/* ================= MITHAI CATCHER ================= */
+const cv=$('#game'),g=cv.getContext('2d');let GW=0,GH=0,gd=1;
+function sizeGame(){const r=cv.getBoundingClientRect();if(!r.width)return;gd=Math.min(devicePixelRatio||1,2);GW=r.width;GH=r.height;cv.width=GW*gd;cv.height=GH*gd;g.setTransform(gd,0,0,gd,0,0);if(!playing)drawIdle()}
+addEventListener('resize',sizeGame);
+const KINDS=[
+ {k:'ladoo',w:34,p:10,c:'#FFB23F',f:28},{k:'kaju',w:34,p:10,c:'#E8E2D6',f:22},{k:'jamun',w:30,p:10,c:'#7A2A14',f:20},{k:'jalebi',w:36,p:10,c:'#FF9F1C',f:14},
+ {k:'gold',w:34,p:50,c:'#FFD54A',f:4},{k:'bomb',w:34,p:0,c:'#1C1110',f:14},{k:'salad',w:38,p:-15,c:'#5DBB63',f:7},{k:'soan',w:34,p:0,c:'#F0D58A',f:5}];
+const TOTF=KINDS.reduce((a,b)=>a+b.f,0);
+function pickKind(){let r=Math.random()*TOTF;for(const k of KINDS){r-=k.f;if(r<=0)return k}return KINDS[0]}
+let playing=false,paused=false,items=[],thx=0,tgx=0,score=0,lives=3,tSpawn=0,elapsed=0,lastT=0,best=store.get('dw-catch-best',0),raf=0,shakeT=0;
+$('#cBest').textContent=best;
+function drawItem(it){const {x,y}=it,w=it.kind.w,r=w/2;g.save();g.translate(x,y);g.rotate(it.rot);
+ switch(it.kind.k){
+ case 'ladoo':case 'gold':{g.fillStyle=it.kind.c;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<7;i++){const a=i*0.9,d=r*.55;g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,2,0,7);g.fill()}if(it.kind.k==='gold'){g.strokeStyle='#FFF4C2';g.lineWidth=2;g.beginPath();g.arc(0,0,r+5+Math.sin(elapsed*8)*2,0,7);g.stroke()}break}
+ case 'kaju':{g.fillStyle=it.kind.c;g.beginPath();g.moveTo(0,-r);g.lineTo(r,0);g.lineTo(0,r);g.lineTo(-r,0);g.closePath();g.fill();g.strokeStyle='#C9C2B5';g.lineWidth=2;g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.fillRect(-r*.4,-1.5,r*.8,3);break}
+ case 'jamun':{g.fillStyle=it.kind.c;g.beginPath();g.ellipse(0,0,r,r*.85,0,0,7);g.fill();g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.ellipse(-r*.35,-r*.3,r*.3,r*.18,-.5,0,7);g.fill();break}
+ case 'jalebi':{g.strokeStyle=it.kind.c;g.lineWidth=5;g.lineCap='round';g.beginPath();for(let t=0;t<14;t+=.2){const rr=1+t*1.2;g.lineTo(Math.cos(t)*rr,Math.sin(t)*rr)}g.stroke();break}
+ case 'bomb':{g.fillStyle='#1C1110';g.strokeStyle='#C0362E';g.lineWidth=3;g.beginPath();g.arc(0,2,r,0,7);g.fill();g.stroke();g.strokeStyle='#F4EEE6';g.lineWidth=2;g.beginPath();g.moveTo(r*.5,-r*.6);g.quadraticCurveTo(r,-r*1.3,r*1.1,-r*1.1);g.stroke();g.fillStyle=Math.random()<.5?'#FFC24A':'#fff';g.beginPath();g.arc(r*1.1,-r*1.1,3+Math.random()*2,0,7);g.fill();break}
+ case 'salad':{g.fillStyle='#F4EEE6';g.beginPath();g.arc(0,0,r,0,Math.PI);g.fill();g.fillStyle='#5DBB63';for(let i=-2;i<=2;i++){g.beginPath();g.ellipse(i*6,-2,6,4,i*.5,0,7);g.fill()}g.fillStyle='#E53935';g.beginPath();g.arc(4,-5,3,0,7);g.fill();break}
+ case 'soan':{g.fillStyle=it.kind.c;g.fillRect(-r,-r*.8,w,r*1.6);g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=1;for(let i=-r+4;i<r;i+=5){g.beginPath();g.moveTo(i,-r*.8);g.lineTo(i,r*.8);g.stroke()}break}
+ }g.restore()}
+function drawThali(){const y=GH-34,w=Math.min(130,GW*.28);g.save();g.translate(thx,y);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,22,w*.5,7,0,0,7);g.fill();
+ const gr=g.createLinearGradient(0,-8,0,14);gr.addColorStop(0,'#FFD27A');gr.addColorStop(1,'#C98A16');g.fillStyle=gr;g.beginPath();g.ellipse(0,4,w/2,14,0,0,Math.PI);g.lineTo(-w/2,4);g.fill();
+ g.fillStyle='#FFC24A';g.beginPath();g.ellipse(0,2,w/2,9,0,0,7);g.fill();g.fillStyle='#A62A23';g.beginPath();g.ellipse(0,2,w/2-8,6,0,0,7);g.fill();
+ g.fillStyle='#FFC24A';g.beginPath();g.arc(-w/2+18,0,3,0,7);g.arc(w/2-18,0,3,0,7);g.fill();g.restore();return w}
+function drawIdle(){g.clearRect(0,0,GW,GH);if(!thx)thx=tgx=GW/2;drawThali();[[.2,.25,'ladoo'],[.4,.4,'kaju'],[.62,.22,'gold'],[.8,.45,'bomb'],[.3,.6,'jalebi']].forEach(([a,b,k])=>drawItem({x:GW*a,y:GH*b,rot:0,kind:KINDS.find(z=>z.k===k)}))}
+function popText(t,x,y,c){const s=document.createElement('div');s.className='pop-txt';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';s.style.color=c;$('#stage').appendChild(s);setTimeout(()=>s.remove(),1000)}
+function hud(){$('#cScore').textContent=score;$('#cLives').textContent='❤'.repeat(Math.max(0,lives))||'0'}
+function startCatch(){sizeGame();items=[];score=0;lives=3;elapsed=0;tSpawn=0;thx=tgx=GW/2;playing=true;paused=false;$('#cOver').hidden=true;hud();D.A();D.S.good();lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function pauseCatch(){if(playing){paused=true}}
+function loop(now){if(!playing)return;if(paused||active!=='catch'||document.hidden){lastT=now;raf=requestAnimationFrame(loop);return}
+ const dt=Math.min(.05,(now-lastT)/1000);lastT=now;elapsed+=dt;const speed=1+elapsed/30;
+ tSpawn-=dt;if(tSpawn<=0){const k=pickKind();items.push({x:20+Math.random()*(GW-40),y:-30,vy:(140+Math.random()*80)*speed,rot:0,vr:(Math.random()-.5)*3,kind:k});tSpawn=Math.max(.32,.95-elapsed/60)*(.7+Math.random()*.6)}
+ if(keys.l)tgx-=520*dt;if(keys.r)tgx+=520*dt;tgx=Math.max(40,Math.min(GW-40,tgx));thx+=(tgx-thx)*Math.min(1,dt*18);
+ let ox=0,oy=0;if(shakeT>0){shakeT-=dt;ox=(Math.random()-.5)*12;oy=(Math.random()-.5)*12}
+ g.setTransform(gd,0,0,gd,ox*gd,oy*gd);g.clearRect(-20,-20,GW+40,GH+40);
+ const tw=drawThali(),ty=GH-34;
+ for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.vy*dt;it.rot+=it.vr*dt;drawItem(it);
+  if(it.y>ty-14&&it.y<ty+14&&Math.abs(it.x-thx)<tw/2){items.splice(i,1);catchIt(it);continue}
+  if(it.y>GH+40)items.splice(i,1)}
+ raf=requestAnimationFrame(loop)}
+const SOAN=['Soan papdi caught. Re-gifting it to the next player.','Soan papdi again? It has been around since 2019.','Soan papdi: 0 points, 100% nostalgia.'];
+const SALAD=['Who brought salad to Diwali?','Salad at Diwali? Minus 15 for the audacity.','Your diet starts after Diwali, not now.'];
+const BOMB=['Boom! The thali survived. Barely.','Ouch! That one was not a ladoo.','Mum says: "I told you to be careful!"'];
+function catchIt(it){const r=cv.getBoundingClientRect(),px=it.x,py=GH-60;const k=it.kind.k;
+ if(k==='bomb'){lives--;D.S.bang(.8);shakeT=.35;popText('BOOM!',px,py,'#FF8A7A');D.toast(D.pick(BOMB),'Lost a life',1800);D.explode(r.left+px,r.top+py,'mini',['#C0362E','#FF9F1C']);if(lives<=0){hud();return endCatch()}}
+ else if(k==='salad'){score=Math.max(0,score+it.kind.p);D.S.bad();popText('-15 salad?!',px,py,'#5DBB63');D.toast(D.pick(SALAD),'Healthy alert',1800)}
+ else if(k==='soan'){D.S.blip(300,.15);popText('Re-gifted!',px,py,'#F0D58A');if(Math.random()<.5)D.toast(D.pick(SOAN),'Soan papdi',1800)}
+ else if(k==='gold'){score+=50;D.S.good();popText('+50 GOLDEN!',px,py,'#FFD54A');D.sparkAt(r.left+px,r.top+py,30)}
+ else{score+=10;D.S.blip(880+Math.random()*200,.06);popText('+10',px,py,'#FFC24A');D.sparkAt(r.left+px,r.top+py,8)}
+ hud();if(score>0&&score%200===0&&k!=='salad'&&k!=='soan'){D.rocket(r.left+r.width/2,r.top+80)}}
+const RANKS=[[0,'Mithai Intern','Everyone starts somewhere. Even Dadi dropped a ladoo once.'],[100,'Ladoo Lieutenant','Solid catching. Your aunties are mildly impressed.'],[300,'Kaju Katli Commander','The sweet box fears you. Respect.'],[600,'Supreme Mithai Overlord','Legend. The halwai wants to hire you.']];
+function endCatch(){playing=false;const rk=[...RANKS].reverse().find(r=>score>=r[0]);const nb=score>best;if(nb){best=score;store.set('dw-catch-best',best);$('#cBest').textContent=best}
+ $('#cTitle').innerHTML=nb?'New <em>best</em> score!':'Game <em>over</em>';$('#cRank').hidden=false;$('#cRank').textContent=rk[1];$('#cText').textContent=`You scored ${score}. ${rk[2]}`;$('#cStart').textContent='Play again';
+ const sh=$('#cShare');sh.hidden=false;sh.href=D.wa(`I scored ${score} in Mithai Catcher and became a "${rk[1]}". Beat me if you can:`,D.pageURL('/fun/#catch'));
+ $('#cOver').hidden=false;if(nb&&score>0){D.show(5);D.S.win()}}
+$('#cStart').onclick=startCatch;
+const keys={l:false,r:false};
+addEventListener('keydown',e=>{if(active!=='catch'||!playing)return;if(e.key==='ArrowLeft'||e.key==='a'){keys.l=true;e.preventDefault()}if(e.key==='ArrowRight'||e.key==='d'){keys.r=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=false;if(e.key==='ArrowRight'||e.key==='d')keys.r=false});
+function pmove(e){const r=cv.getBoundingClientRect();tgx=e.clientX-r.left}
+cv.addEventListener('pointermove',pmove);cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pmove(e)});
+
+/* ================= DIYA MATCH ================= */
+const IC={
+ diya:'<path d="M8 46c10 22 26 32 42 32s32-10 42-32Z" fill="#C0362E"/><path d="M50 10c7 9 10 15 10 21a10 10 0 0 1-20 0c0-6 3-12 10-21Z" fill="#FF9F1C"/>',
+ rocket:'<path d="M50 8c12 10 18 24 18 38v20H32V46c0-14 6-28 18-38Z" fill="#C0362E"/><circle cx="50" cy="38" r="7" fill="#FFC24A"/><path d="M32 54 20 70h12M68 54l12 16H68" fill="#A62A23"/><path d="M42 70l8 16 8-16Z" fill="#FF9F1C"/>',
+ ladoo:'<circle cx="50" cy="54" r="30" fill="#FFB23F"/><g fill="#fff" opacity=".4"><circle cx="40" cy="44" r="3"/><circle cx="58" cy="48" r="3"/><circle cx="48" cy="62" r="3"/><circle cx="62" cy="64" r="3"/></g>',
+ lantern:'<path d="M32 18h36l8 54H24Z" fill="#FFC24A"/><path d="M38 72h24v8H38Z" fill="#A62A23"/><path d="M50 18V8" stroke="#1C1110" stroke-width="4"/><path d="M50 38c4 5 5 8 5 11a5 5 0 0 1-10 0c0-3 1-6 5-11Z" fill="#C0362E"/>',
+ gift:'<rect x="18" y="40" width="64" height="44" rx="4" fill="#C0362E"/><rect x="14" y="28" width="72" height="16" rx="4" fill="#A62A23"/><rect x="45" y="28" width="10" height="56" fill="#FFC24A"/><path d="M50 28c-8-14-24-12-20-2 3 5 13 3 20 2Zm0 0c8-14 24-12 20-2-3 5-13 3-20 2Z" fill="#FFC24A"/>',
+ chakri:'<circle cx="50" cy="50" r="10" fill="#FFC24A"/><path d="M50 50m-18 0a18 18 0 1 0 36 0 28 28 0 1 0-56 0" fill="none" stroke="#C0362E" stroke-width="7" stroke-linecap="round"/><g stroke="#FF9F1C" stroke-width="4" stroke-linecap="round"><path d="M86 30l6-4M88 52h8M14 70l-6 4"/></g>',
+ anaar:'<path d="M34 86l6-34h20l6 34Z" fill="#C0362E"/><g stroke="#FFC24A" stroke-width="4" stroke-linecap="round"><path d="M50 44V24M42 44 32 26M58 44l10-18M50 16v-6M26 18l-4-6M74 18l4-6"/></g>',
+ rangoli:'<g fill="#C0362E"><ellipse cx="50" cy="26" rx="10" ry="18"/><ellipse cx="50" cy="74" rx="10" ry="18"/><ellipse cx="26" cy="50" rx="18" ry="10"/><ellipse cx="74" cy="50" rx="18" ry="10"/></g><g fill="#FF9F1C" transform="rotate(45 50 50)"><ellipse cx="50" cy="28" rx="7" ry="14"/><ellipse cx="50" cy="72" rx="7" ry="14"/><ellipse cx="28" cy="50" rx="14" ry="7"/><ellipse cx="72" cy="50" rx="14" ry="7"/></g><circle cx="50" cy="50" r="10" fill="#FFC24A"/>'};
+let memBuilt=false,first=null,lock=false,moves=0,found=0,mt0=0,mtI=0;
+function buildMem(){memBuilt=true;const keysI=Object.keys(IC),deck=[...keysI,...keysI].sort(()=>Math.random()-.5);const m=$('#mem');m.innerHTML='';moves=0;found=0;first=null;lock=false;clearInterval(mtI);mt0=0;$('#mMoves').textContent=0;$('#mTime').textContent='0s';
+ const b=store.get('dw-match-best',null);$('#mBest').textContent=b?b+' moves':'-';
+ deck.forEach((k,i)=>{const c=document.createElement('button');c.className='mc';c.dataset.k=k;c.setAttribute('aria-label','Card '+(i+1));c.innerHTML=`<div class="mc-in"><div class="fc fr"><span>M</span></div><div class="fc bk"><svg viewBox="0 0 100 100">${IC[k]}</svg></div></div>`;c.onclick=()=>flip(c);m.appendChild(c)})}
+function flip(c){if(lock||c.classList.contains('f')||c.classList.contains('ok'))return;if(!mt0){mt0=Date.now();mtI=setInterval(()=>$('#mTime').textContent=Math.floor((Date.now()-mt0)/1000)+'s',500)}
+ c.classList.add('f');D.S.blip(600);if(!first){first=c;return}moves++;$('#mMoves').textContent=moves;
+ if(first.dataset.k===c.dataset.k){[first,c].forEach(x=>{x.classList.remove('f');x.classList.add('ok')});D.S.good();D.confettiAt(c,12);first=null;found++;if(found===8)memWin()}
+ else{lock=true;const a=first;first=null;setTimeout(()=>{[a,c].forEach(x=>{x.classList.add('no')});D.S.bad()},350);setTimeout(()=>{[a,c].forEach(x=>x.classList.remove('f','no'));lock=false},850)}}
+function memWin(){clearInterval(mtI);const t=Math.floor((Date.now()-mt0)/1000);const b=store.get('dw-match-best',null);if(!b||moves<b){store.set('dw-match-best',moves);$('#mBest').textContent=moves+' moves'}
+ D.show(6);D.S.win();const msg=moves<=10?'Photographic memory! Are you sure you didn’t peek?':moves<=14?'Sharp! You would never forget where Mum hid the sweets.':moves<=20?'Nicely done. Now try it in fewer moves.':'You got there! Like finding your sandals after a Diwali party.';D.toast(`All 8 pairs in ${moves} moves and ${t}s. ${msg}`,'You won',5000)}
+$('#mReset').onclick=()=>{buildMem();D.S.blip(500)};
+
+/* ================= RELATIVES ================= */
+const REL=[
+ {who:'Sharma Aunty',c:'#C0362E',q:'Beta, you have become so thin! Are they not feeding you in the city?',r:[['I’m on a mithai-only diet, Aunty.',20,'Good boy! Take two more ladoos then.'],['Actually, I go to the gym now.',5,'Gym? My nephew also goes to the gym. He is a CA also.'],['*silently eats a gulab jamun*',15,'Aunty nods approvingly. Silence is golden, and so is the gulab jamun.']]},
+ {who:'Bittu Mama',c:'#A62A23',q:'So, what is your salary these days?',r:[['Enough to buy crackers, Mama.',15,'Mama laughs and forgets the question. Crisis avoided.'],['Tell him the exact figure',-10,'Hmm. Sharma ji’s son makes double. You should have dodged that one.'],['Mama, look at that rocket!',20,'Mama turns around. By the time he looks back, you have vanished.']]},
+ {who:'Dadi',c:'#5A0E0A',q:'When are you getting married?',r:[['Right after Sharma ji’s son, Dadi.',15,'But he is also not married! Perfect deflection.'],['Dadi, have you tried the new kaju katli?',20,'Dadi is now busy with the kaju katli. Well played.'],['Next Diwali, promise.',-5,'Dadi has written it down. She will remember. She always remembers.']]},
+ {who:'Chachu',c:'#FF8A7A',q:'You are good with computers, no? Fix my phone, it has become slow.',r:[['Have you tried turning it off and on?',15,'It worked! You are now the family IT department. Forever.'],['Sure Chachu, after dinner.',5,'There are now four phones and a TV remote waiting for you.'],['*pretends own phone is ringing*',10,'Classic move. Chachu is suspicious but impressed.']]},
+ {who:'Cousin Pinky',c:'#FF9F1C',q:'Let’s burst the biggest bomb in the whole colony!',r:[['Only the digital one on this website.',20,'Cousin opens the website. The neighbours’ dog sends a thank you.'],['Let me get the matchbox.',0,'Mum appears from nowhere: "Not near the car!" Plan cancelled.'],['*hides behind Dadi*',10,'The safest place in the house. Respect.']]},
+ {who:'Mausi',c:'#C98A16',q:'Beta, which sweet box did you bring for us?',r:[['Soan papdi, obviously.',5,'Mausi smiles. She will gift it to someone else by tonight.'],['Kaju katli. The big box.',20,'You are officially the favourite. Enjoy it while it lasts.'],['I brought myself. Isn’t that enough?',10,'So cute! Still expects a box next year though.']]}];
+let relStarted=false,ri=0,surv=50;
+const thread=$('#thread'),reps=$('#replies');
+function bubble(cls,who,text,col){const m=document.createElement('div');m.className='msg '+cls;const init=who?who.split(' ').map(w=>w[0]).join('').slice(0,2):'';m.innerHTML=(cls==='sys'?'':`<span class="av" style="background:${cls==='me'?'#1C1110':col}">${cls==='me'?'You':init}</span>`)+'<div class="bub"></div>';const b=m.querySelector('.bub');if(who&&cls!=='me'&&cls!=='sys'){const s=document.createElement('small');s.textContent=who;b.appendChild(s)}b.append(text);thread.appendChild(m);m.scrollIntoView({block:'nearest',behavior:'smooth'});return m}
+function typing(col){const m=document.createElement('div');m.className='msg typing';m.innerHTML=`<span class="av" style="background:${col}"></span><div class="bub"><i></i><i></i><i></i></div>`;thread.appendChild(m);return m}
+function setMeter(){surv=Math.max(0,Math.min(100,surv));$('#rBar').style.width=surv+'%';$('#rPct').textContent=Math.round(surv)+'%'}
+function startRel(){relStarted=true;ri=0;surv=50;thread.innerHTML='';reps.innerHTML='';setMeter();bubble('sys','','You walk into the Diwali party. Six relatives spot you at once...');setTimeout(ask,700)}
+function ask(){if(ri>=REL.length)return relEnd();const R=REL[ri];const t=typing(R.c);D.S.blip(400,.05);setTimeout(()=>{t.remove();bubble('',R.who,R.q,R.c);
+ reps.innerHTML='';R.r.forEach(([txt,pts,resp])=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>answer(txt,pts,resp,R);reps.appendChild(b)})},900)}
+function answer(txt,pts,resp,R){reps.innerHTML='';bubble('me','',txt);surv+=pts*1.25;setMeter();pts>=15?D.S.good():pts<=0?D.S.bad():D.S.blip(700);
+ if(pts>=20){const r=$('#chat').getBoundingClientRect();D.sparkAt(r.left+r.width/2,r.top+30,20)}
+ const t=typing(R.c);setTimeout(()=>{t.remove();bubble('',R.who,resp,R.c);ri++;setTimeout(ask,900)},850)}
+function relEnd(){const v=Math.round(surv);const res=v>=90?['Diwali Diplomat','You could negotiate peace between two aunties fighting over the last ladoo.']:v>=70?['Smooth Operator','Minimal damage. Maximum mithai. Well played.']:v>=45?['Barely Survived','You made it out, but Dadi still has questions.']:['Taken Hostage','The relatives won this round. Hide in the kitchen next year.'];
+ bubble('sys','',`Survival score: ${v}%. You are a "${res[0]}". ${res[1]}`);if(v>=70){D.show(5);D.S.win()}
+ reps.innerHTML='';const a=document.createElement('button');a.textContent='Face the relatives again';a.onclick=startRel;const s=document.createElement('a');s.className='btn btn-gold';s.style.justifyContent='center';s.textContent='Share my survival score';s.target='_blank';s.rel='noopener';s.href=D.wa(`I survived the Diwali relatives with ${v}% and became a "${res[0]}". Can you do better?`,D.pageURL('/fun/#rel'));reps.append(a,s)}
+
+/* ================= EXCUSES ================= */
+const EXC={
+ 'Didn’t clean my room':['The dust in my room is actually a vintage collection.','I cleaned it in my mind and that should count.','I’m saving the mess for next Diwali’s deep clean.','The vacuum and I are not on speaking terms this week.','It’s not messy, it’s called organised chaos.','I was busy cleaning my phone gallery. 4,000 photos deleted.'],
+ 'Late to the party':['The traffic was so bad, even the rockets overtook me.','I was helping Dadi find her specs. They were on her head.','Google Maps took me to the wrong Sharma’s house. They also had good sweets.','My kurta and I needed some time to agree on the iron.','I left on time, but the jalebi line did not move.','I was waiting for my mehndi-style rangoli to dry. It never did.'],
+ 'No gift this year':['My gift to you is this website. It’s eco-friendly.','I bought you a gift but my cousin re-gifted it before I could.','Your gift is a surprise. Even I don’t know what it is yet.','I’m gifting you my presence. Very limited edition.','Your gift is stuck in the courier’s Diwali sale.','I got you soan papdi, then realised you deserve better.'],
+ 'Ate all the kaju katli':['The kaju katli was staring at me. It was self-defence.','I was only checking the quality. All 14 pieces passed.','Diamonds are forever. Kaju katli is not.','It said "eat me" in very small letters.','I was protecting you from sugar. You’re welcome.','There were 2 pieces. Then there were 0. It’s science.'],
+ 'Didn’t reply to your wishes':['I was busy reading 427 "Happy Diwali" forwards.','Your message got lost between my 18 family groups.','I typed a reply, then a rocket distracted me.','My phone was charging, and so was I, on mithai.','I was replying in my heart all day long.','I was saving the best reply for last. Here it is: Happy Diwali!']};
+const cats=Object.keys(EXC);let cat=cats[0],lastE='',typeT=0;
+cats.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{cat=c;[...$('#excCats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));genExc()};$('#excCats').appendChild(b)});
+function genExc(){let e;do{e=D.pick(EXC[cat])}while(e===lastE&&EXC[cat].length>1);lastE=e;const q=$('#excQ');clearInterval(typeT);let i=0;q.innerHTML='<span></span><i class="cur"></i>';const sp=q.querySelector('span');D.S.blip(520);
+ typeT=setInterval(()=>{sp.textContent='"'+e.slice(0,++i)+(i>=e.length?'"':'');if(i>=e.length)clearInterval(typeT)},D.RM?1:22);$('#excWa').href=D.wa(`My Diwali excuse: "${e}" Generate yours:`,D.pageURL('/fun/#exc'))}
+$('#excGo').onclick=e=>{genExc();D.confettiAt(e.currentTarget,10)};
+$('#excCopy').onclick=async()=>{const ok=await D.copy(lastE);D.toast(ok?'Excuse copied. Use it wisely.':'Could not copy, please select the text.','Copied')};
+
+/* init */
+const h=location.hash.slice(1);if(['catch','match','rel','exc'].includes(h))showTab(h);else{requestAnimationFrame(sizeGame)}
+setTimeout(sizeGame,300);
+})();
+</script>
+
+</main>
+<footer class="sf">
+  <div class="wrap">
+    <div class="sf-grid">
+      <div class="sf-brand"><div class="sig">Mandeep Singh</div><p>Wishing you and your family a Diwali full of light, laughter and good food. No real crackers were burnt making this website. 0% smoke, 100% fun.</p></div>
+      <div><h4>Explore</h4><ul><li><a href=".././">Celebrate</a></li><li><a href="../fun/">Fun Zone</a></li><li><a href="../lanterns/">Lanterns</a></li><li><a href="../quiz/">Quiz</a></li><li><a href="../card/">Card Maker</a></li><li><a href="../story/">Diwali Story</a></li></ul></div>
+      <div><h4>Follow me</h4><div class="sf-soc"><a href="https://www.instagram.com/itsmandeep.in" target="_blank" rel="noopener" aria-label="Instagram @itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.instagram.com/mandeep_aps/" target="_blank" rel="noopener" aria-label="Instagram @mandeep_aps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/mandeep-aps/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.1a4.2 4.2 0 0 1 3.8-2c4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4Z"/></svg></a><a href="https://www.facebook.com/itz.mandeep.singh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a><a href="https://x.com/MANDEEP477" target="_blank" rel="noopener" aria-label="X @MANDEEP477"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></svg></a><a href="https://itsmandeep.in/" target="_blank" rel="noopener" aria-label="itsmandeep.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a></div>
+        <div class="sf-share"><h4 style="margin-top:22px">Share the fun</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-sm btn-gold" data-wa-site target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a><button class="btn btn-sm btn-line" data-share-site><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div></div>
+      </div>
+    </div>
+    <div class="sf-bottom"><span>Made with gratitude by <a href="https://itsmandeep.in/">Mandeep Singh</a></span><span><a href="https://itsmandeep.in/privacy-policy/">Privacy</a> &nbsp;·&nbsp; <a href="https://itsmandeep.in/cookie-policy/">Cookies</a></span></div>
+  </div>
+</footer>
+<script src="../assets/chrome.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d699c56e56994e78a7a552dbaf61fa12","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
